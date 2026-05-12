@@ -140,7 +140,7 @@ public static partial class ScheduleParser
                 continue;
             }
 
-            if (LooksLikeDirection(line))
+            if (LooksLikeDirection(line) || LooksLikeScheduleDirection(line))
             {
                 AddCurrent();
                 currentName = NormalizeDirection(line);
@@ -197,6 +197,18 @@ public static partial class ScheduleParser
             || line.Contains('-')
             || line.Contains('—')
             || line.Contains('–');
+    }
+
+    private static bool LooksLikeScheduleDirection(string line)
+    {
+        return !line.Contains("Будні", StringComparison.OrdinalIgnoreCase)
+            && !line.Contains("Вихідні", StringComparison.OrdinalIgnoreCase)
+            && !line.Contains("Перелік зупинок", StringComparison.OrdinalIgnoreCase)
+            && !line.Contains("Email:", StringComparison.OrdinalIgnoreCase)
+            && !line.Contains("Служба контролю", StringComparison.OrdinalIgnoreCase)
+            && !line.Contains("Звернення громадян", StringComparison.OrdinalIgnoreCase)
+            && !line.Contains("Приймальня", StringComparison.OrdinalIgnoreCase)
+            && line.Any(char.IsLetter);
     }
 
     private static string NormalizeDirection(string line)
