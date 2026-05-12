@@ -1,0 +1,51 @@
+# Build output
+bin/
+obj/
+artifacts/
+
+# Visual Studio / Rider / VS Code
+.vs/
+.idea/
+.vscode/
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# .NET
+TestResults/
+*.nupkg
+*.snupkg
+project.lock.json
+project.assets.json
+*.binlog
+
+# MAUI / Xamarin / Android
+*.apk
+*.aab
+*.ap_
+*.keystore
+*.jks
+*.pfx
+*.p12
+*.ipa
+*.dSYM/
+*.xcarchive/
+*.hprof
+local.properties
+
+# Windows packaging
+AppPackages/
+BundleArtifacts/
+Package.StoreAssociation.xml
+
+# macOS
+.DS_Store
+
+# Logs and temp files
+*.log
+*.tmp
+*.temp
+*.cache
+Thumbs.db

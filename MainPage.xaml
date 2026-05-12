@@ -1,0 +1,354 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="WhenBusChernivtsi.MainPage"
+             BackgroundColor="{AppThemeBinding Light={StaticResource BgApp}, Dark={StaticResource BgAppDark}}"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <VerticalStackLayout Grid.Row="0"
+                             Padding="16,14,16,10"
+                             Spacing="0">
+            <Grid ColumnDefinitions="*,Auto"
+                  HorizontalOptions="Fill">
+                <HorizontalStackLayout Grid.Column="0"
+                                       Spacing="8"
+                                       HorizontalOptions="Start"
+                                       VerticalOptions="Center">
+                    <Label Text="WHENBUS" Style="{StaticResource EyebrowLabel}" LineBreakMode="NoWrap" />
+                    <BoxView WidthRequest="3"
+                             HeightRequest="3"
+                             CornerRadius="2"
+                             Color="{AppThemeBinding Light={StaticResource Faint}, Dark={StaticResource FaintDark}}"
+                             VerticalOptions="Center" />
+                    <Label Text="CHERNIVTSI" Style="{StaticResource EyebrowLabel}" LineBreakMode="NoWrap" />
+                </HorizontalStackLayout>
+
+                <Border Grid.Column="1"
+                        WidthRequest="28"
+                        HeightRequest="24"
+                        StrokeThickness="0"
+                        BackgroundColor="Transparent"
+                        VerticalOptions="Center"
+                        HorizontalOptions="End">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding ToggleThemeCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label Text="{Binding ThemeGlyph}"
+                           FontFamily="OnestSemi"
+                           FontSize="16"
+                           TextColor="{AppThemeBinding Light={StaticResource Subtle}, Dark={StaticResource SubtleDark}}"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                </Border>
+            </Grid>
+
+            <Grid Margin="0,10,0,0"
+                  ColumnDefinitions="*,Auto"
+                  ColumnSpacing="10">
+                <Border Grid.Column="0"
+                        Style="{StaticResource RouteChip}"
+                        HorizontalOptions="Fill">
+                    <Grid ColumnDefinitions="Auto,*,Auto"
+                          ColumnSpacing="8"
+                          VerticalOptions="Center">
+                        <Border Style="{StaticResource RoutePill}">
+                            <Label Text="{Binding SelectedRoute.Number}"
+                                   FontFamily="OnestSemi"
+                                   FontSize="12"
+                                   TextColor="{AppThemeBinding Light={StaticResource AccentInk}, Dark={StaticResource AccentInkDark}}"
+                                   HorizontalOptions="Center"
+                                   VerticalOptions="Center" />
+                        </Border>
+
+                        <Label Grid.Column="1"
+                               Text="{Binding SelectedRoute.DisplayName}"
+                               FontFamily="OnestSemi"
+                               FontSize="17"
+                               TextColor="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}"
+                               VerticalOptions="Center"
+                               LineBreakMode="TailTruncation"
+                               MaxLines="1" />
+
+                        <Picker Grid.Column="1"
+                                Title="Маршрут"
+                                ItemsSource="{Binding Routes}"
+                                ItemDisplayBinding="{Binding DisplayName}"
+                                SelectedItem="{Binding SelectedRoute}"
+                                Opacity="0.01"
+                                BackgroundColor="Transparent"
+                                HorizontalOptions="Fill"
+                                VerticalOptions="Fill" />
+
+                        <Label Grid.Column="2"
+                               Text="⌄"
+                               FontSize="14"
+                               TextColor="{AppThemeBinding Light={StaticResource Subtle}, Dark={StaticResource SubtleDark}}"
+                               VerticalOptions="Center"
+                               Margin="0,-4,0,0" />
+                    </Grid>
+                </Border>
+
+                <Border Grid.Column="1" Style="{StaticResource IconButton}">
+                    <Border.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding RefreshCommand}" />
+                    </Border.GestureRecognizers>
+                    <Label Text="↻"
+                           FontSize="18"
+                           TextColor="{AppThemeBinding Light={StaticResource InkSoft}, Dark={StaticResource InkSoftDark}}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+            </Grid>
+
+            <Label Text="{Binding DayTypeText}"
+                   FontFamily="Onest"
+                   FontSize="12"
+                   TextColor="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource MutedDark}}"
+                   LineBreakMode="TailTruncation"
+                   MaxLines="1"
+                   Margin="0,8,0,0" />
+
+            <BoxView HeightRequest="1"
+                     Color="{AppThemeBinding Light={StaticResource Hairline}, Dark={StaticResource HairlineDark}}"
+                     Margin="0,12,0,0" />
+        </VerticalStackLayout>
+
+        <RefreshView Grid.Row="1"
+                     Command="{Binding RefreshGestureCommand}"
+                     IsRefreshing="{Binding IsRefreshing}">
+            <Grid RowDefinitions="Auto,*">
+                <Grid Padding="16,14,16,8"
+                      ColumnDefinitions="*,Auto">
+                    <Label Grid.Column="0"
+                           Text="ЗУПИНКИ МАРШРУТУ"
+                           Style="{StaticResource EyebrowLabel}"
+                           LineBreakMode="NoWrap" />
+                    <HorizontalStackLayout Grid.Column="1"
+                                           Spacing="6"
+                                           VerticalOptions="Center">
+                        <Ellipse WidthRequest="6"
+                                 HeightRequest="6"
+                                 Fill="{AppThemeBinding Light={StaticResource LiveDot}, Dark={StaticResource LiveDotDark}}" />
+                        <Label Text="{Binding NowText}"
+                               FontFamily="Onest"
+                               FontSize="11"
+                               TextColor="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource MutedDark}}" />
+                    </HorizontalStackLayout>
+                </Grid>
+
+                <Grid Grid.Row="1"
+                      Padding="14,0,14,18"
+                      ColumnDefinitions="*,*"
+                      ColumnSpacing="10">
+                    <Grid RowDefinitions="Auto,Auto,Auto,*"
+                          RowSpacing="8"
+                          BindingContext="{Binding LeftColumn}">
+                        <VerticalStackLayout Spacing="2"
+                                             Padding="3,0">
+                            <Label Text="{Binding DirectionName}"
+                                   Style="{StaticResource StopName}" />
+                            <Label Text="Перший напрямок"
+                                   Style="{StaticResource StopDir}" />
+                        </VerticalStackLayout>
+
+                        <Border Grid.Row="1"
+                                Style="{StaticResource NextCard}">
+                            <VerticalStackLayout Spacing="0">
+                                <HorizontalStackLayout Spacing="6">
+                                    <Ellipse WidthRequest="5"
+                                             HeightRequest="5"
+                                             Fill="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource AccentDark}}"
+                                             VerticalOptions="Center" />
+                                    <Label Text="НАЙБЛИЖЧИЙ"
+                                           Style="{StaticResource NextLabel}" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding NextDeparture}"
+                                       Margin="0,6,0,0"
+                                       Style="{StaticResource NextTime}" />
+                                <Label Text="{Binding Countdown}"
+                                       Margin="0,6,0,0"
+                                       Style="{StaticResource NextCountdown}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Label Grid.Row="2"
+                               Text="УСІ РЕЙСИ"
+                               Style="{StaticResource EyebrowLabel}"
+                               Padding="7,5,7,2"
+                               LineBreakMode="NoWrap" />
+
+                        <CollectionView x:Name="LeftTimesView"
+                                        Grid.Row="3"
+                                        ItemsSource="{Binding Departures}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="7,5"
+                                          ColumnDefinitions="Auto,*"
+                                          ColumnSpacing="10">
+                                        <Ellipse Grid.Column="0"
+                                                 WidthRequest="4"
+                                                 HeightRequest="4"
+                                                 Fill="{Binding MarkerColor}"
+                                                 VerticalOptions="Center" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Text}"
+                                               FontFamily="OnestSemi"
+                                               FontSize="14"
+                                               TextColor="{Binding TextColor}"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+
+                    <Grid Grid.Column="1"
+                          RowDefinitions="Auto,Auto,Auto,*"
+                          RowSpacing="8"
+                          BindingContext="{Binding RightColumn}">
+                        <VerticalStackLayout Spacing="2"
+                                             Padding="3,0">
+                            <Label Text="{Binding DirectionName}"
+                                   Style="{StaticResource StopName}" />
+                            <Label Text="Зворотний напрямок"
+                                   Style="{StaticResource StopDir}" />
+                        </VerticalStackLayout>
+
+                        <Border Grid.Row="1"
+                                Style="{StaticResource NextCard}">
+                            <VerticalStackLayout Spacing="0">
+                                <HorizontalStackLayout Spacing="6">
+                                    <Ellipse WidthRequest="5"
+                                             HeightRequest="5"
+                                             Fill="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource AccentDark}}"
+                                             VerticalOptions="Center" />
+                                    <Label Text="НАЙБЛИЖЧИЙ"
+                                           Style="{StaticResource NextLabel}" />
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding NextDeparture}"
+                                       Margin="0,6,0,0"
+                                       Style="{StaticResource NextTime}" />
+                                <Label Text="{Binding Countdown}"
+                                       Margin="0,6,0,0"
+                                       Style="{StaticResource NextCountdown}" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <Label Grid.Row="2"
+                               Text="УСІ РЕЙСИ"
+                               Style="{StaticResource EyebrowLabel}"
+                               Padding="7,5,7,2"
+                               LineBreakMode="NoWrap" />
+
+                        <CollectionView x:Name="RightTimesView"
+                                        Grid.Row="3"
+                                        ItemsSource="{Binding Departures}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Padding="7,5"
+                                          ColumnDefinitions="Auto,*"
+                                          ColumnSpacing="10">
+                                        <Ellipse Grid.Column="0"
+                                                 WidthRequest="4"
+                                                 HeightRequest="4"
+                                                 Fill="{Binding MarkerColor}"
+                                                 VerticalOptions="Center" />
+                                        <Label Grid.Column="1"
+                                               Text="{Binding Text}"
+                                               FontFamily="OnestSemi"
+                                               FontSize="14"
+                                               TextColor="{Binding TextColor}"
+                                               VerticalOptions="Center" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Grid>
+                </Grid>
+            </Grid>
+        </RefreshView>
+
+        <Grid Grid.Row="2"
+              Padding="16,8,16,12"
+              ColumnDefinitions="*,Auto"
+              BackgroundColor="{AppThemeBinding Light={StaticResource BgApp}, Dark={StaticResource BgAppDark}}">
+            <BoxView Grid.ColumnSpan="2"
+                     HeightRequest="1"
+                     Color="{AppThemeBinding Light={StaticResource HairlineSoft}, Dark={StaticResource HairlineSoftDark}}"
+                     VerticalOptions="Start"
+                     Margin="0,-10,0,0" />
+            <Label Grid.Column="0"
+                   Text="Дані: КП Чернівецьке тролейбусне управління"
+                   FontFamily="Onest"
+                   FontSize="11"
+                   TextColor="{AppThemeBinding Light={StaticResource Subtle}, Dark={StaticResource SubtleDark}}"
+                   LineBreakMode="TailTruncation"
+                   MaxLines="1"
+                   VerticalOptions="Center" />
+            <HorizontalStackLayout Grid.Column="1"
+                                   Spacing="6"
+                                   VerticalOptions="Center">
+                <Ellipse WidthRequest="6"
+                         HeightRequest="6"
+                         Fill="{AppThemeBinding Light={StaticResource LiveDot}, Dark={StaticResource LiveDotDark}}" />
+                <Label Text="наживо"
+                       FontFamily="Onest"
+                       FontSize="11"
+                       TextColor="{AppThemeBinding Light={StaticResource Subtle}, Dark={StaticResource SubtleDark}}" />
+            </HorizontalStackLayout>
+        </Grid>
+
+        <ActivityIndicator Grid.RowSpan="3"
+                           IsVisible="{Binding IsBusy}"
+                           IsRunning="{Binding IsBusy}"
+                           Color="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource AccentDark}}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+
+        <Grid Grid.RowSpan="3"
+              IsVisible="{Binding IsStartupVisible}"
+              BackgroundColor="{AppThemeBinding Light={StaticResource BgApp}, Dark={StaticResource BgAppDark}}"
+              Padding="28">
+            <VerticalStackLayout Spacing="18"
+                                 HorizontalOptions="Center"
+                                 VerticalOptions="Center">
+                <Image Source="brand_mark.svg"
+                       WidthRequest="112"
+                       HeightRequest="112"
+                       HorizontalOptions="Center" />
+
+                <VerticalStackLayout Spacing="6"
+                                     HorizontalOptions="Center">
+                    <Label Text="WhenBusChernivtsi"
+                           FontFamily="OnestSemi"
+                           FontSize="24"
+                           TextColor="{AppThemeBinding Light={StaticResource Ink}, Dark={StaticResource InkDark}}"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="NoWrap" />
+                    <Label Text="живий графік міського транспорту"
+                           FontFamily="Onest"
+                           FontSize="13"
+                           TextColor="{AppThemeBinding Light={StaticResource Muted}, Dark={StaticResource MutedDark}}"
+                           HorizontalTextAlignment="Center"
+                           LineBreakMode="WordWrap" />
+                </VerticalStackLayout>
+
+                <ActivityIndicator IsRunning="True"
+                                   Color="{AppThemeBinding Light={StaticResource Accent}, Dark={StaticResource AccentDark}}"
+                                   WidthRequest="32"
+                                   HeightRequest="32"
+                                   HorizontalOptions="Center"
+                                   Margin="0,8,0,0" />
+            </VerticalStackLayout>
+
+            <Label Text="оновлюємо розклади"
+                   FontFamily="Onest"
+                   FontSize="12"
+                   TextColor="{AppThemeBinding Light={StaticResource Subtle}, Dark={StaticResource SubtleDark}}"
+                   HorizontalOptions="Center"
+                   VerticalOptions="End"
+                   Margin="0,0,0,18" />
+        </Grid>
+    </Grid>
+</ContentPage>
